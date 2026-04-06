@@ -11,6 +11,21 @@ config.cacheStores = [
   new FileStore({ root: path.join(root, 'cache') }),
 ];
 
+// Add support for @/ alias to resolve modules
+config.resolver = {
+  ...config.resolver,
+  extraNodeModules: new Proxy(
+    {},
+    {
+      get: (target, name) => {
+        if (name === '@') {
+          return path.join(__dirname);
+        }
+        return path.join(__dirname, 'node_modules', name);
+      },
+    }
+  ),
+};
 
 // // Exclude unnecessary directories from file watching
 // config.watchFolders = [__dirname];
