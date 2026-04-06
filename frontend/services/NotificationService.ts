@@ -46,8 +46,10 @@ class NotificationServiceClass {
       const hasPermission = await this.requestPermissions();
       if (!hasPermission) return null;
 
+      const projectId = process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID || 'guardianeye-feb2d';
+      
       const token = (await Notifications.getExpoPushTokenAsync({
-        projectId: 'guardianeye-feb2d',
+        projectId,
       })).data;
 
       console.log('Expo Push Token:', token);
