@@ -46,7 +46,10 @@ class NotificationServiceClass {
       const hasPermission = await this.requestPermissions();
       if (!hasPermission) return null;
 
-      const projectId = process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID || 'guardianeye-feb2d';
+      const projectId = process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID;
+      if (!projectId) {
+        throw new Error('EXPO_PUBLIC_FIREBASE_PROJECT_ID environment variable is not set');
+      }
       
       const token = (await Notifications.getExpoPushTokenAsync({
         projectId,
